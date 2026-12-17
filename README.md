@@ -2,11 +2,49 @@
 
 Personal config for **tmux** + **Neovim**, optimized for parallel Claude Code sessions.
 
-- `tmux.conf` — tmux 3.6+ with 7 plugins (sessionx, resurrect/continuum, thumbs, …); status bar surfaces `*` alerts on idle/bell windows across all sessions
-- `scripts/` — small shell helpers invoked from `tmux.conf` (sessionx patch, cross-session alert poller)
+- `tmux.conf` — tmux 3.6+ with 7 plugins (sessionx, resurrect/continuum, thumbs, …). The sidebar shows task titles and window alerts.
+- `scripts/` — window sidebar (open by default, toggle with `Ctrl+a e`, Python 3.9+ with curses), sessionx patch
 - `nvim/` — Neovim 0.12+ fork of [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) with vim-tmux-navigator
 
 See [CHEATSHEET.md](./CHEATSHEET.md) for the keys you'll actually use day-to-day.
+
+### Agent notifications
+
+To show a red `*` in tmux when a background agent finishes or needs input, merge these settings into each CLI's configuration.
+
+In `~/.codex/config.toml`, use the existing `[tui]` section if present.
+
+```toml
+[tui]
+notifications = true
+notification_method = "bel"
+notification_condition = "always"
+```
+
+In `~/.claude/settings.json`, append these entries to any existing hook lists. They signal the originating pane at the time of the event.
+
+```json
+{
+  "hooks": {
+    "Stop": [{"hooks": [{"type": "command", "command": "~/dotfiles/scripts/tmux-bell.sh"}]}],
+    "PermissionRequest": [{"hooks": [{"type": "command", "command": "~/dotfiles/scripts/tmux-bell.sh"}]}],
+    "PreToolUse": [{"matcher": "AskUserQuestion", "hooks": [{"type": "command", "command": "~/dotfiles/scripts/tmux-bell.sh"}]}],
+    "Elicitation": [{"hooks": [{"type": "command", "command": "~/dotfiles/scripts/tmux-bell.sh"}]}]
+  }
+}
+```
+
+In `~/.gemini/antigravity-cli/settings.json`, enable notifications and publish conversation titles to tmux.
+
+```json
+{
+  "notifications": true,
+  "title": {
+    "type": "command",
+    "command": "jq -r '.conversation_title // \"Antigravity\"'"
+  }
+}
+```
 
 ---
 

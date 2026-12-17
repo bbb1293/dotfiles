@@ -2,10 +2,8 @@
 
 The keys you'll actually press every day. Prefix for tmux = **`Ctrl+a`**. Leader for nvim = **`<Space>`**.
 
-> **`*` indicator (status bar & sessionx):** a window name shown as `foo*` is **alerted** — Claude rang the bell (waiting for input) or the window has been silent for ≥ 4s (likely idle/waiting). The flag clears the moment you visit that window. Idle shells will also show `*`; that's the trade-off for catching all waiting states.
+> **`*` in the sidebar and sessionx** marks a background window that rang the terminal bell. With [agent notifications](./README.md#agent-notifications) enabled, this includes completed turns and requests for input or approval. Visiting the window clears the flag. Idle shells stay unmarked.
 >
-> **Cross-session alerts:** flagged windows in *other* sessions appear on the right side of the status bar as `session:window*` in red (polled every 2s). Lets you catch Claude finishing in a session you're not currently attached to without having to open `prefix o`.
-
 ---
 
 ## tmux — daily use
@@ -29,8 +27,15 @@ The keys you'll actually press every day. Prefix for tmux = **`Ctrl+a`**. Leader
 
 ### Windows (per Claude instance / per concern)
 
+The left sidebar opens by default and lists windows in the current session. Click a window to switch. Cyan marks the current window and a red `*` marks an alert. The sidebar briefly hides while Resurrect or Continuum saves or restores panes.
+
+Automatic names use the task title from Codex, Claude Code or Antigravity CLI when available. Other windows show the folder and foreground command. Use `prefix ,` to pin a name or `prefix :` then `setw automatic-rename on` to resume automatic naming.
+
 | Keys | Action |
 |---|---|
+| `prefix e` | Show or hide the window sidebar for this session |
+| `Ctrl+h` | Move left into the sidebar, one pane at a time |
+| In the sidebar | `↑`/`↓` or `k`/`j` to select, `Enter` to switch, `Esc` to return, `q` to hide |
 | `prefix c` | New window (in current dir) |
 | `prefix 1`…`9` | Jump to window N |
 | `prefix ,` | Rename window |
