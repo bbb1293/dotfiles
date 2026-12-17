@@ -116,6 +116,19 @@ In **iTerm2 → Settings → Profiles → Text**:
 - Set **Font** to `JetBrainsMono Nerd Font Mono`
 - **Uncheck "Use a different font for non-ASCII text."** Nerd Font glyphs live in Unicode's private-use area, which iTerm2 classifies as "non-ASCII" — if this box is checked, your non-ASCII font (often `Monaco`) gets used and the icons render as tofu boxes (`▯`).
 
+### Korean shortcuts in iTerm2 (optional)
+
+For Apple's Korean 2-Set keyboard, add this to `~/.hammerspoon/init.lua` and reload Hammerspoon.
+
+```lua
+local helper = os.getenv("HOME") .. "/dotfiles/scripts/tmux-korean.lua"
+if hs.fs.attributes(helper, "mode") == "file" then
+  tmuxKorean = dofile(helper)
+end
+```
+
+Press `Ctrl+a`, release it, then press `e` to toggle the sidebar while Korean stays selected. Hammerspoon forwards letters only when a focused local tmux client is waiting for a prefix command. This uses the default tmux socket, `/opt/homebrew/bin/tmux`, and Hammerspoon's keyboard event access.
+
 ---
 
 ## Layout
