@@ -139,7 +139,11 @@ def view(screen, session):
         offset, rows = draw(screen, windows, current, selected, offset)
         key = screen.getch()
         if key == curses.KEY_MOUSE:
-            _, _, y, _, buttons = curses.getmouse()
+            try:
+                _, _, y, _, buttons = curses.getmouse()
+            except curses.error:
+                # Rapid clicks can leave a KEY_MOUSE with no event to read.
+                continue
             if buttons & curses.BUTTON1_PRESSED and 0 <= y < min(rows, len(ids) - offset):
                 selected = ids[offset + y]
                 key = curses.KEY_ENTER
@@ -163,12 +167,23 @@ def view(screen, session):
                  "run-shell", "-b", "~/dotfiles/scripts/tmux-sidebar.py sync")
 
 
+def toggle(session):
+    # The saved preference can outlive a closed sidebar pane.
+    window = f"{session}:"
+    sidebar = tmux("list-panes", "-t", window, "-f", "#{@sidebar-session}",
+                   "-F", "#{pane_active}")
+    zoomed = tmux("display-message", "-p", "-t", window, "#{window_zoomed_flag}")
+    visible = bool(sidebar) and (zoomed == "0" or sidebar == "1")
+    if zoomed == "1" and not visible:
+        # A zoomed work pane would cover the sidebar even after sync.
+        tmux("resize-pane", "-t", window, "-Z")
+    tmux("set-option", "-t", session, "@sidebar-hidden", "1" if visible else "0")
+    sync()
+
+
 def manage(action):
     if action == "toggle":
-        session = sys.argv[2]
-        hidden = tmux("show-options", "-qv", "-t", session, "@sidebar-hidden")
-        tmux("set-option", "-t", session, "@sidebar-hidden", "0" if hidden == "1" else "1")
-        sync()
+        toggle(sys.argv[2])
     elif action == "sync":
         sync()
     elif action == "pause":

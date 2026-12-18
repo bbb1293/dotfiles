@@ -127,7 +127,7 @@ if hs.fs.attributes(helper, "mode") == "file" then
 end
 ```
 
-Press `Ctrl+a`, release it, then press `e` to toggle the sidebar while Korean stays selected. Hammerspoon forwards letters only when a focused local tmux client is waiting for a prefix command. This uses the default tmux socket, `/opt/homebrew/bin/tmux`, and Hammerspoon's keyboard event access.
+Press `Ctrl+a` then `e` to toggle the sidebar while Korean stays selected. You can also keep Ctrl held through `e`. Hammerspoon forwards letters only when a focused local tmux client is waiting for a prefix command. This uses the default tmux socket, `/opt/homebrew/bin/tmux`, and Hammerspoon's keyboard event access.
 
 ---
 

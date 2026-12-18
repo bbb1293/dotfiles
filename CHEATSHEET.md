@@ -33,7 +33,7 @@ Automatic names use the task title from Codex, Claude Code or Antigravity CLI wh
 
 | Keys | Action |
 |---|---|
-| `prefix e` | Show or hide the window sidebar for this session |
+| `prefix e` or `prefix Ctrl+e` | Show or hide the sidebar for this session. Showing it unzooms the work pane. |
 | `Ctrl+h` | Move left into the sidebar, one pane at a time |
 | In the sidebar | `↑`/`↓` or `k`/`j` to select, `Enter` to switch, `Esc` to return, `q` to hide |
 | `prefix c` | New window (in current dir) |
